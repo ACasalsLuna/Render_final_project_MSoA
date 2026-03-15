@@ -1,0 +1,72 @@
+<scene>
+    <integrator type="single_scattering">
+        <float name="stepSize" value="0.02"/>
+        <integer name="maxSteps" value="512"/>
+        <float name="maxDistance" value="50.0"/>
+    </integrator>
+
+    <camera type="perspective">
+        <float name="fov" value="27.7856"/>
+        <transform name="toWorld">
+            <scale value="-1,1,1"/>
+            <lookat target="0, 0.893051, 4.41198" origin="0, 0.919769, 5.41159" up="0, 1, 0"/>
+        </transform>
+        <integer name="height" value="600"/>
+        <integer name="width" value="800"/>
+    </camera>
+
+    <sampler type="independent">
+        <integer name="sampleCount" value="64"/>
+    </sampler>
+
+    <medium type="medium">
+        <!-- Parametros de extincion y scattering -->
+        <float name="sigma_t_max" value="2.0"/>
+        <float name="albedo" value="0.7"/>
+
+        <!-- Perlin noise: activo con peso 0.2 -->
+        <float name="perlin_weight" value="0.75"/>
+        <float name="perlin_scale" value="5.0"/> <!-- Escala del ruido -->
+        <integer name="perlin_octaves" value="2"/>
+        <float name="edge_falloff" value="0.4"/>
+
+        <!-- Density base: homogeneo modulado por Perlin -->
+        <integer name="density_function_type" value="1"/>
+
+        <!-- Phase function: isotropica -->
+        <integer name="phase_function_type" value="1"/>
+        <float name="g" value="0.8"/>
+
+        <!-- Volume bounds -->
+        <vector name="initial_point" value="0, 0.821198, 0.2"/>
+        <vector name="dimensions" value="0.5, 0.5, 0.5"/>
+    </medium>
+
+    <mesh type="obj">
+        <string name="filename" value="meshes/walls.obj"/>
+        <bsdf type="diffuse">
+            <color name="albedo" value="0.1 0.6 0.15"/>
+        </bsdf>
+    </mesh>
+
+    <mesh type="obj">
+        <string name="filename" value="meshes/rightwall.obj"/>
+        <bsdf type="diffuse">
+            <color name="albedo" value="0.161 0.133 0.427"/>
+        </bsdf>
+    </mesh>
+
+    <mesh type="obj">
+        <string name="filename" value="meshes/leftwall.obj"/>
+        <bsdf type="diffuse">
+            <color name="albedo" value="0.630 0.065 0.05"/>
+        </bsdf>
+    </mesh>
+
+    <mesh type="obj">
+        <string name="filename" value="meshes/light.obj"/>
+        <emitter type="area">
+            <color name="radiance" value="20 20 20"/>
+        </emitter>
+    </mesh>
+</scene>

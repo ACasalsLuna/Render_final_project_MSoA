@@ -1,0 +1,434 @@
+<?xml version="1.0" ?>
+<scene>
+    <integrator type="single_scattering">
+        <float name="stepSize" value="0.4"/>
+        <integer name="maxSteps" value="256"/>
+        <float name="maxDistance" value="50.0"/>
+    </integrator>
+
+	<sampler type="independent">
+		<integer name="sampleCount" value="15000"/>
+	</sampler>
+
+    <medium type="medium">
+        <!-- Parametros de extincion y scattering -->
+        <float name="sigma_t_max" value="0.25"/>
+        <float name="albedo" value="0.6"/>
+
+        <!-- Perlin noise: activo con peso ... -->
+        <float name="perlin_weight" value="1.0"/> <!-- frequency -->
+        <float name="perlin_scale" value="8.0"/> <!-- The higher, the more variation -->
+        <integer name="perlin_octaves" value="2"/>
+		<float name="edge_falloff" value="0.5"/> <!-- volume edges falloff -->
+
+        <!-- Density type -->
+        <integer name="density_function_type" value="4"/>
+
+        <!-- Phase function: 1 iso, 2 HG -->
+        <integer name="phase_function_type" value="2"/>
+        <float name="g" value="0.8"/>
+
+        <!-- Volume bounds -->
+        <vector name="initial_point" value="0, 0, 0.75"/>
+        <vector name="dimensions" value="15, 12, 0.75"/>
+    </medium>
+
+	<!-- Cielo HDRI nocturno -->
+	<!-- <emitter type="environment">
+		<string name="filename" value="kloppenheim_07_puresky_2k.exr"/>
+		<float name="rotate" value="0"/>
+		<color name="radiance" value="0.0 0.0 0.0"/>
+	</emitter> -->
+
+	<camera type="perspective_dof">
+		<float name="fov" value="39.597755335771296"/>
+		<float name="nearClip" value="0.10000000149011612"/>
+		<float name="farClip" value="1000.0"/>
+		<integer name="width" value="1600"/> <!-- 1024 -->
+		<integer name="height" value="900"/> <!-- 576 -->
+		<float name="lensRadius" value="0.11"/>
+		<float name="focalDistance" value="15.5"/>
+		<transform name="toWorld">
+			<scale value="-1.000000 1.000000 -1.000000"/>
+			<matrix value="-0.8946735858917236,-0.03790348395705223,-0.445109486579895,-8.86667251586914,-0.4467204213142395,0.0759107917547226,0.8914473652839661,17.677444458007812,-3.479065355804778e-07,0.9963939189910889,-0.08484763652086258,0.805335521697998,0.0,0.0,0.0,1.0"/>
+		</transform>
+	</camera>
+
+	<!-- Suelo -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/Suelo_Mat_Suelo.obj"/>
+		<bsdf type="diffuse" name="Mat_Suelo">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/forrest_ground_01_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+
+	<!-- Rocas -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/Roca_6_Mat_Arbusto_3.obj"/>
+		<bsdf type="diffuse" name="Mat_Arbusto_3">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/rock_08_diff_1k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Roca_0_Mat_Roca_0.obj"/>
+		<bsdf type="diffuse" name="Mat_Roca_0">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/rock_08_diff_1k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Roca_1_Mat_Roca_1.obj"/>
+		<bsdf type="diffuse" name="Mat_Roca_1">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/rock_08_diff_1k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Roca_2_Mat_Roca_2.obj"/>
+		<bsdf type="diffuse" name="Mat_Roca_2">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/rock_08_diff_1k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+
+	<!-- Casa -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/WoodHouse_Cube.021_Default_OBJ.obj"/>
+		<bsdf type="diffuse" name="Default OBJ">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/wood_cabinet_worn_long_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+
+	<!-- Puerta -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/Door_Material.023.obj"/>
+		<bsdf type="diffuse" name="Material.023">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/wood_shutter_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+
+	<!-- Hojas -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/leaves.001_Material.004.obj"/>
+		<bsdf type="diffuse" name="Material.004">
+			<color name="albedo" value="0.010410,0.133615,0.005936"/>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/leaves.002_Material.001.obj"/>
+		<bsdf type="diffuse" name="Material.001">
+			<color name="albedo" value="0.010410,0.133615,0.005936"/>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/leaves.003_Material.002.obj"/>
+		<bsdf type="diffuse" name="Material.002">
+			<color name="albedo" value="0.010410,0.133615,0.005936"/>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/leaves.004_Material.003.obj"/>
+		<bsdf type="diffuse" name="Material.003">
+			<color name="albedo" value="0.010410,0.133615,0.005936"/>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/leaves.005_Material.005.obj"/>
+		<bsdf type="diffuse" name="Material.005">
+			<color name="albedo" value="0.010410,0.133615,0.005936"/>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/leaves.006_Material.006.obj"/>
+		<bsdf type="diffuse" name="Material.006">
+			<color name="albedo" value="0.010410,0.133615,0.005936"/>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/leaves.007_Material.004.obj"/>
+		<bsdf type="diffuse" name="Material.004">
+			<color name="albedo" value="0.010410,0.133615,0.005936"/>
+		</bsdf>
+	</mesh>
+
+	<!-- Arboles -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/tree.001_InstancedObject_tree.002_InstanceMesh.001_Material.007.obj"/>
+		<bsdf type="diffuse" name="Material.007">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/pine_bark_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/tree.002_InstancedObject_tree.003_InstanceMesh.001_Material.008.obj"/>
+		<bsdf type="diffuse" name="Material.008">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/pine_bark_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/tree.003_InstancedObject_tree.004_InstanceMesh.001_Material.009.obj"/>
+		<bsdf type="diffuse" name="Material.009">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/pine_bark_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/tree.004_InstancedObject_tree.005_InstanceMesh.001_Material.010.obj"/>
+		<bsdf type="diffuse" name="Material.010">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/pine_bark_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/tree.005_InstancedObject_tree.006_InstanceMesh.001_Material.011.obj"/>
+		<bsdf type="diffuse" name="Material.011">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/pine_bark_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/tree.006_InstancedObject_tree.007_InstanceMesh.001_Material.012.obj"/>
+		<bsdf type="diffuse" name="Material.012">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/pine_bark_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/tree.001_InstancedObject_tree.002_InstanceMesh.002_Material.007.obj"/>
+		<bsdf type="diffuse" name="Material.007">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/pine_bark_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+
+	<!-- Tronco muerto -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/dead_tree_trunk_dead_tree_trunk.obj"/>
+		<bsdf type="diffuse" name="dead_tree_trunk">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/dead_tree_trunk_diff_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+
+	<!-- Mecedora -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/Rockingchair_01_Rockingchair_01.obj"/>
+		<bsdf type="diffuse" name="Rockingchair_01">
+			<texture type="textmap" name="albedo">
+				<string name="filename" value="blender_textures/Rockingchair_01_diff_4k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+
+	<!-- Farolas - Estructuras metalicas -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/lamp_post1_initialShadingGroup.obj"/>
+		<bsdf type="roughconductor" name="initialShadingGroup">
+			<color name="R0" value="0.45, 0.46, 0.47"/>
+			<texture type="textmap" name="alpha">
+				<string name="filename" value="blender_textures/rusty_metal_04_rough_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/lamp_post1.001_initialShadingGroup.obj"/>
+		<bsdf type="roughconductor" name="initialShadingGroup">
+			<color name="R0" value="0.45, 0.46, 0.47"/>
+			<texture type="textmap" name="alpha">
+				<string name="filename" value="blender_textures/rusty_metal_04_rough_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/lamp_post1.002_initialShadingGroup.obj"/>
+		<bsdf type="roughconductor" name="initialShadingGroup">
+			<color name="R0" value="0.45, 0.46, 0.47"/>
+			<texture type="textmap" name="alpha">
+				<string name="filename" value="blender_textures/rusty_metal_04_rough_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/lamp_post1.003_initialShadingGroup.obj"/>
+		<bsdf type="roughconductor" name="initialShadingGroup">
+			<color name="R0" value="0.45, 0.46, 0.47"/>
+			<texture type="textmap" name="alpha">
+				<string name="filename" value="blender_textures/rusty_metal_04_rough_2k.jpg"/>
+				<string name="interpolation" value="Linear"/>
+				<string name="extension" value="REPEAT"/>
+				<string name="projection" value="FLAT"/>
+			</texture>
+		</bsdf>
+	</mesh>
+
+	<!-- Farolas - Luces -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/Lamp_light_model1_initialShadingGroup.002.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="1.8 1.5 1.1"/>
+		</emitter>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Lamp_light_model1_initialShadingGroup.001.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="1.8 1.5 1.1"/>
+		</emitter>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Lamp_light_model1.001_initialShadingGroup.002.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="1.8 1.5 1.1"/>
+		</emitter>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Lamp_light_model1.001_initialShadingGroup.001.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="1.8 1.5 1.1"/>
+		</emitter>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Lamp_light_model1.002_initialShadingGroup.002.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="1.8 1.5 1.1"/>
+		</emitter>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Lamp_light_model1.002_initialShadingGroup.001.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="1.8 1.5 1.1"/>
+		</emitter>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Lamp_light_model1.003_initialShadingGroup.002.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="1.8 1.5 1.1"/>
+		</emitter>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Lamp_light_model1.003_initialShadingGroup.001.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="1.8 1.5 1.1"/>
+		</emitter>
+	</mesh>
+
+	<!-- Scene lights (luz lunar azulada) -->
+	<mesh type="obj">
+		<string name="filename" value="meshes/Light_side_Material.019.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="0.015 0.02 0.045"/>
+		</emitter>
+	</mesh>
+	<mesh type="obj">
+		<string name="filename" value="meshes/Light_front_Material.022.obj"/>
+		<bsdf type="diffuse">
+			<color name="albedo" value="0.800000,0.800000,0.800000"/>
+		</bsdf>
+		<emitter type="area">
+			<color name="radiance" value="0.015 0.02 0.045"/>
+		</emitter>
+	</mesh>
+</scene>
